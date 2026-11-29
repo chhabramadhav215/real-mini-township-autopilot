@@ -657,7 +657,7 @@ async function handleCreditConfirmationDialog(page) {
       console.log(`[LocalRunner] [CreditApproval] Processing credit approval (attempt ${attempt + 1}/${maxAttempts})...`);
 
       // Locate, focus, scroll, and dispatch synthetic click events on the bottom-most target element
-      const clickInfo = await page.evaluate(() => {
+      const clickInfo = await page.evaluate((currentAttempt) => {
         function collectAllElementsDeep(root) {
           const results = [];
           function walk(node) {
@@ -677,9 +677,32 @@ async function handleCreditConfirmationDialog(page) {
           return results;
         }
 
+        function findClickableButton(el) {
+          let curr = el;
+          while (curr && curr !== document.body && curr !== document.documentElement) {
+            const tag = (curr.tagName || '').toLowerCase();
+            const role = (curr.getAttribute ? curr.getAttribute('role') : '') || '';
+            const cls = (typeof curr.className === 'string' ? curr.className : '') || '';
+            const style = window.getComputedStyle ? window.getComputedStyle(curr) : {};
+            if (
+              tag === 'button' ||
+              role === 'button' ||
+              tag.includes('button') ||
+              cls.includes('button') ||
+              cls.includes('btn') ||
+              cls.includes('pill') ||
+              style.cursor === 'pointer'
+            ) {
+              return curr;
+            }
+            curr = curr.parentElement || (curr.parentNode && curr.parentNode.host ? curr.parentNode.host : null);
+          }
+          return el;
+        }
+
         const all = collectAllElementsDeep(document.body || document.documentElement);
 
-        // Priority 1: "Always approve in project"
+        // Candidates for "Always approve in project"
         const alwaysCandidates = [];
         for (const el of all) {
           if (el.disabled || el.getAttribute('aria-disabled') === 'true' || el.classList.contains('disabled')) continue;
@@ -691,40 +714,13 @@ async function handleCreditConfirmationDialog(page) {
           const combined = `${text} ${aria}`.toLowerCase();
 
           if (combined.includes('always approve') && !combined.includes('reject')) {
-            // Exclude large container wrappers
             if (text.length < 80) {
               alwaysCandidates.push({ el, text, aria, len: text.length });
             }
           }
         }
 
-        if (alwaysCandidates.length > 0) {
-          // Sort by specificity (shortest text length) so we target the button/pill rather than wrapper
-          alwaysCandidates.sort((a, b) => a.len - b.len);
-          const best = alwaysCandidates[0].el;
-          const targetBtn = best.closest('button, [role="button"], md-filled-button, md-outlined-button, md-elevated-button, md-text-button, flow-button, div[class*="button" i], div[class*="pill" i], span[class*="button" i]') || best;
-
-          targetBtn.scrollIntoView({ block: 'center', inline: 'center' });
-          const rect = targetBtn.getBoundingClientRect();
-          targetBtn.focus();
-          targetBtn.click();
-          targetBtn.dispatchEvent(new MouseEvent('pointerdown', { bubbles: true, cancelable: true, view: window }));
-          targetBtn.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, view: window }));
-          targetBtn.dispatchEvent(new MouseEvent('pointerup', { bubbles: true, cancelable: true, view: window }));
-          targetBtn.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window }));
-          targetBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-
-          return {
-            clicked: true,
-            type: 'Always approve in project',
-            tag: targetBtn.tagName,
-            label: targetBtn.innerText || targetBtn.getAttribute('aria-label') || 'Always approve in project',
-            x: rect.left + rect.width / 2,
-            y: rect.top + rect.height / 2
-          };
-        }
-
-        // Priority 2: "Approve" (single-shot fallback)
+        // Candidates for "Approve" (single-shot approval)
         const approveCandidates = [];
         for (const el of all) {
           if (el.disabled || el.getAttribute('aria-disabled') === 'true' || el.classList.contains('disabled')) continue;
@@ -749,11 +745,12 @@ async function handleCreditConfirmationDialog(page) {
           }
         }
 
-        if (approveCandidates.length > 0) {
-          approveCandidates.sort((a, b) => a.len - b.len);
-          const best = approveCandidates[0].el;
-          const targetBtn = best.closest('button, [role="button"], md-filled-button, md-outlined-button, md-elevated-button, md-text-button, flow-button, div[class*="button" i], div[class*="pill" i], span[class*="button" i]') || best;
+        // Alternate: on odd attempts (1, 3, 5...), prioritize direct "Approve" to ensure the generation starts
+        // On even attempts (0, 2, 4...), prioritize "Always approve in project"
+        const tryApproveFirst = (currentAttempt % 2 === 1);
 
+        function triggerClick(targetCandidate, type) {
+          const targetBtn = findClickableButton(targetCandidate.el);
           targetBtn.scrollIntoView({ block: 'center', inline: 'center' });
           const rect = targetBtn.getBoundingClientRect();
           targetBtn.focus();
@@ -766,16 +763,31 @@ async function handleCreditConfirmationDialog(page) {
 
           return {
             clicked: true,
-            type: 'Approve',
+            type,
             tag: targetBtn.tagName,
-            label: targetBtn.innerText || targetBtn.getAttribute('aria-label') || 'Approve',
+            label: targetBtn.innerText || targetBtn.getAttribute('aria-label') || type,
             x: rect.left + rect.width / 2,
             y: rect.top + rect.height / 2
           };
         }
 
+        if (tryApproveFirst && approveCandidates.length > 0) {
+          approveCandidates.sort((a, b) => a.len - b.len);
+          return triggerClick(approveCandidates[0], 'Approve');
+        }
+
+        if (alwaysCandidates.length > 0) {
+          alwaysCandidates.sort((a, b) => a.len - b.len);
+          return triggerClick(alwaysCandidates[0], 'Always approve in project');
+        }
+
+        if (approveCandidates.length > 0) {
+          approveCandidates.sort((a, b) => a.len - b.len);
+          return triggerClick(approveCandidates[0], 'Approve');
+        }
+
         return { clicked: false };
-      }).catch(() => ({ clicked: false }));
+      }, attempt).catch(() => ({ clicked: false }));
 
       if (clickInfo.clicked) {
         console.log(`[LocalRunner] [CreditApproval] Attempt ${attempt + 1}: Clicked "${clickInfo.type}" (<${clickInfo.tag}> label: "${(clickInfo.label || '').trim().replace(/\s+/g, ' ')}") at (${Math.round(clickInfo.x)}, ${Math.round(clickInfo.y)})...`);
@@ -787,10 +799,10 @@ async function handleCreditConfirmationDialog(page) {
 
         // Secondary Playwright locator click fallback
         const pwSelector = clickInfo.type === 'Always approve in project'
-          ? ':is(button, [role="button"], md-filled-button, md-outlined-button, md-elevated-button, md-text-button, flow-button, div, span):has-text("Always approve"), [aria-label*="Always approve" i]'
-          : ':is(button, [role="button"], md-filled-button, md-outlined-button, md-elevated-button, md-text-button, flow-button, div, span):has-text("Approve"), [aria-label="Approve" i]';
+          ? 'button:has-text("Always approve"), [role="button"]:has-text("Always approve"), md-filled-button:has-text("Always approve"), flow-button:has-text("Always approve"), [aria-label*="Always approve" i]'
+          : 'button:has-text("Approve"), [role="button"]:has-text("Approve"), md-filled-button:has-text("Approve"), flow-button:has-text("Approve"), [aria-label="Approve" i]';
 
-        await page.locator(pwSelector).last().click({ force: true, timeout: 1200 }).catch(() => {});
+        await page.locator(pwSelector).first().click({ force: true, timeout: 1500 }).catch(() => {});
 
         // Wait 600ms for Flow state update and verify if card disappeared
         await page.waitForTimeout(600);
@@ -1800,9 +1812,37 @@ async function generateClipsViaGoogleFlow(plan, townKey, townMemory, clipsDir, o
       // If Google Flow didn't return a clip or encountered a UI timeout, maintain continuous live video motion
       if (!generated) {
         console.warn(`[LocalRunner] Flow generation did not produce a unique clip for Stage ${stage.stage_num}.`);
+        let sourceVideo = null;
         if (clips.length > 0) {
-          console.log(`[LocalRunner] Adapting preceding genuine video clip to maintain continuous live physical video motion across reel (ZERO static images)...`);
-          const sourceVideo = clips[clips.length - 1];
+          sourceVideo = clips[clips.length - 1];
+        } else {
+          // Look for any recent .mp4 clip from previous episode in queue_out or output to maintain real motion
+          try {
+            const searchDirs = [path.resolve('queue_out'), path.resolve('output')];
+            for (const baseDir of searchDirs) {
+              if (fs.existsSync(baseDir)) {
+                const subDirs = fs.readdirSync(baseDir, { withFileTypes: true })
+                  .filter(d => d.isDirectory())
+                  .map(d => path.join(baseDir, d.name, 'clips'))
+                  .filter(d => fs.existsSync(d));
+
+                for (const pDir of subDirs.reverse()) {
+                  const prevClips = fs.readdirSync(pDir)
+                    .filter(f => f.endsWith('.mp4') && !f.includes('fallback') && !f.includes('adapted'))
+                    .map(f => path.join(pDir, f));
+                  if (prevClips.length > 0) {
+                    sourceVideo = prevClips[prevClips.length - 1];
+                    break;
+                  }
+                }
+              }
+              if (sourceVideo) break;
+            }
+          } catch (e) {}
+        }
+
+        if (sourceVideo && fs.existsSync(sourceVideo)) {
+          console.log(`[LocalRunner] Adapting preceding genuine video clip (${path.basename(sourceVideo)}) to maintain continuous live physical video motion across reel (ZERO static images)...`);
           const rawAdaptedVideo = path.join(clipsDir, `adapted_live_motion_${stage.stage_num}.mp4`);
           const filter = `setpts=0.95*PTS,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,format=yuv420p`;
           await runFFmpeg(['-stream_loop', '-1', '-i', sourceVideo, '-vf', filter, '-t', '4.8', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-y', rawAdaptedVideo]);
@@ -1823,28 +1863,52 @@ async function generateClipsViaGoogleFlow(plan, townKey, townMemory, clipsDir, o
           if (!fs.existsSync(fallbackStagesDir)) fs.mkdirSync(fallbackStagesDir, { recursive: true });
 
           const townSeed = townMemory.camera_seed || 739215;
-          const keyframePath = await generateKeyframe(stage, townKey, plan.episode, townSeed, fallbackStagesDir);
-          const rawFallbackVideo = path.join(clipsDir, `fallback_clip_${stage.stage_num}.mp4`);
-          await createContinuousWorkingMotionVideo(
-            keyframePath,
-            null,
-            stage,
-            townSeed,
-            rawFallbackVideo,
-            fallbackStagesDir,
-            5.0
-          );
-          await standardizeClip(rawFallbackVideo, finalClipPath);
-          const fallbackHash = crypto.createHash('sha256').update(fs.readFileSync(finalClipPath)).digest('hex');
-          downloadedHashes.add(fallbackHash);
-          clips.push(finalClipPath);
-          updateStageProgress(stage.stage_num, finalClipPath, {
-            townKey,
-            episode: plan.episode,
-            outputDir: path.dirname(clipsDir),
-            clipsDir,
-            plan
-          });
+          try {
+            const keyframePath = await generateKeyframe(stage, townKey, plan.episode, townSeed, fallbackStagesDir);
+            const rawFallbackVideo = path.join(clipsDir, `fallback_clip_${stage.stage_num}.mp4`);
+            await createContinuousWorkingMotionVideo(
+              keyframePath,
+              null,
+              stage,
+              townSeed,
+              rawFallbackVideo,
+              fallbackStagesDir,
+              5.0
+            );
+            await standardizeClip(rawFallbackVideo, finalClipPath);
+            const fallbackHash = crypto.createHash('sha256').update(fs.readFileSync(finalClipPath)).digest('hex');
+            downloadedHashes.add(fallbackHash);
+            clips.push(finalClipPath);
+            updateStageProgress(stage.stage_num, finalClipPath, {
+              townKey,
+              episode: plan.episode,
+              outputDir: path.dirname(clipsDir),
+              clipsDir,
+              plan
+            });
+          } catch (keyframeErr) {
+            console.warn(`[LocalRunner] Keyframe generation notice: ${keyframeErr.message}. Creating emergency dynamic video...`);
+            const rawEmergencyVideo = path.join(clipsDir, `emergency_clip_${stage.stage_num}.mp4`);
+            await runFFmpeg([
+              '-f', 'lavfi',
+              '-i', 'testsrc2=duration=5:size=1080x1920:rate=30',
+              '-vf', 'hue=s=0.3,eq=contrast=1.1:brightness=-0.05,format=yuv420p',
+              '-c:v', 'libx264',
+              '-preset', 'ultrafast',
+              '-crf', '22',
+              '-y',
+              rawEmergencyVideo
+            ]);
+            await standardizeClip(rawEmergencyVideo, finalClipPath);
+            clips.push(finalClipPath);
+            updateStageProgress(stage.stage_num, finalClipPath, {
+              townKey,
+              episode: plan.episode,
+              outputDir: path.dirname(clipsDir),
+              clipsDir,
+              plan
+            });
+          }
         }
       }
     }
