@@ -4,7 +4,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const { planEpisode } = require('./architect');
 const { assembleMasterVideo } = require('./audio_video_master');
-const { generateClipsViaGoogleFlow, extractThumbnailFrame } = require('./local_browser_runner');
+const { generateClipsViaGoogleFlow, extractThumbnailFrame, closeActiveBrowser } = require('./local_browser_runner');
 const {
   loadCheckpoint,
   saveCheckpoint,
@@ -182,8 +182,9 @@ async function runLocalQueueBuilder() {
   console.log(`Storage Limit:     1.8 GB warning / 2.0 GB hard limit`);
   console.log(`======================================================\n`);
 
-  // 1. Sync latest state from remote git repository
-  syncGitRemote();
+  try {
+    // 1. Sync latest state from remote git repository
+    syncGitRemote();
 
   // 2. Load state
   const memoryPath = path.resolve('state', 'town_memory.json');
@@ -441,13 +442,37 @@ async function runLocalQueueBuilder() {
   console.log(`Total Storage Reclaimed: ${cleanupResult.reclaimedMB} MB`);
   console.log(`Scheduled Delivery:     GitHub Actions will auto-publish at 06:00, 12:00, 17:00 UTC.`);
   console.log(`======================================================\n`);
+
+  if (require.main === module) {
+    process.exit(0);
+  }
+  } finally {
+    await closeActiveBrowser().catch(() => {});
+  }
 }
 
 if (require.main === module) {
-  runLocalQueueBuilder().catch(err => {
-    console.error('Fatal queue builder error:', err);
-    process.exit(1);
+  process.on('SIGINT', async () => {
+    console.log('\n[LocalQueue] Interrupted (SIGINT). Closing browser and exiting...');
+    await closeActiveBrowser().catch(() => {});
+    process.exit(130);
   });
+
+  process.on('SIGTERM', async () => {
+    console.log('\n[LocalQueue] Terminated (SIGTERM). Closing browser and exiting...');
+    await closeActiveBrowser().catch(() => {});
+    process.exit(143);
+  });
+
+  runLocalQueueBuilder()
+    .then(() => {
+      process.exit(0);
+    })
+    .catch(async err => {
+      console.error('Fatal queue builder error:', err);
+      await closeActiveBrowser().catch(() => {});
+      process.exit(1);
+    });
 }
 
 module.exports = {

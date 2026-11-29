@@ -20,6 +20,22 @@ const {
   cleanupUploadedLocalFiles
 } = require('./queue_manager');
 
+let activeBrowserContext = null;
+
+/**
+ * Explicitly close any active Playwright browser context / pages
+ */
+async function closeActiveBrowser() {
+  if (activeBrowserContext) {
+    try {
+      console.log(`[LocalRunner] Forcing clean close on active browser session...`);
+      await activeBrowserContext.close().catch(() => {});
+    } finally {
+      activeBrowserContext = null;
+    }
+  }
+}
+
 /**
  * Local Windows Browser Automation Runner (Google Flow / Veo AI Video Clips)
  * Uses persistent Google Chrome/Chromium profile (.browser_profile) to automate
@@ -1149,6 +1165,7 @@ async function generateClipsViaGoogleFlow(plan, townKey, townMemory, clipsDir, o
       console.warn(`[LocalRunner] Native Chrome launch notice (${e.message}). Falling back to Chromium engine.`);
       browserContext = await chromium.launchPersistentContext(profileDir, launchOptions);
     }
+    activeBrowserContext = browserContext;
 
     const pages = browserContext.pages();
     page = pages.length > 0 ? pages[0] : await browserContext.newPage();
@@ -1835,6 +1852,9 @@ async function generateClipsViaGoogleFlow(plan, townKey, townMemory, clipsDir, o
     if (browserContext) {
       console.log(`[LocalRunner] Closing browser session...`);
       await browserContext.close().catch(() => {});
+      if (activeBrowserContext === browserContext) {
+        activeBrowserContext = null;
+      }
     }
   }
 
@@ -2020,15 +2040,21 @@ async function runLocalAutomation() {
 }
 
 if (require.main === module) {
-  runLocalAutomation().catch(err => {
-    console.error('Fatal local runner error:', err);
-    process.exit(1);
-  });
+  runLocalAutomation()
+    .then(() => {
+      process.exit(0);
+    })
+    .catch(async err => {
+      console.error('Fatal local runner error:', err);
+      await closeActiveBrowser().catch(() => {});
+      process.exit(1);
+    });
 }
 
 module.exports = {
   runLocalAutomation,
   generateClipsViaGoogleFlow,
+  closeActiveBrowser,
   handleCreditConfirmationDialog,
   handleOmniModeRecovery,
   checkIsOmniModeActive,
