@@ -119,13 +119,16 @@ async function runTownshipAutopilot(targetTownKey = null) {
           uploadResult
         };
       } else {
-        console.warn(`[Publisher] Downloaded asset was invalid or corrupt. Falling back to autonomous cloud generation...`);
+        console.warn(`[Publisher] Downloaded asset was invalid or corrupt. Run local queue builder to replenish.`);
+        process.exit(0);
       }
     } catch (err) {
-      console.warn(`[Publisher] Notice downloading queued asset (${err.message}). Falling back to autonomous cloud generation...`);
+      console.warn(`[Publisher] Notice downloading queued asset (${err.message}). Run local queue builder to replenish.`);
+      process.exit(0);
     }
   } else {
-    console.log(`[Publisher] No pre-rendered queue item found for ${townKey}. Proceeding with autonomous cloud generation...`);
+    console.log(`[Publisher] Queue empty for ${townKey}. Run local queue builder to replenish.`);
+    process.exit(0);
   }
 
   // ---------------------------------------------------------------------------

@@ -63,6 +63,9 @@ async function uploadToYouTube(videoPath, thumbPath, socialContent) {
     const youtube = google.youtube({ version: 'v3', auth: oauth2Client });
 
     console.log(`[Uploader] Uploading "${socialContent.title}" to YouTube Shorts...`);
+    // Note: YouTube Data API v3 (videos.insert) does not expose a per-video "hide likes" API parameter.
+    // Like count visibility is managed globally or per-video in YouTube Studio settings
+    // ("Show how many viewers like this video"). Do not pass unsupported fields into snippet/status.
     const res = await youtube.videos.insert({
       part: ['snippet', 'status'],
       requestBody: {
@@ -138,12 +141,21 @@ async function uploadToInstagram(videoUrlOrPath, socialContent) {
       media_type: 'REELS',
       caption: caption,
       share_to_feed: 'true',
+      like_and_view_counts_disabled: 'true',
       video_url: videoUrlOrPath
     });
 
-    console.log(`[Uploader] Creating Instagram Reel container with video_url: ${videoUrlOrPath.slice(0, 80)}...`);
-    const initRes = await fetch(`${initUrl}?${params.toString()}`, { method: 'POST' });
-    const initData = await initRes.json();
+    console.log(`[Uploader] Creating Instagram Reel container (like/view counts hidden) with video_url: ${videoUrlOrPath.slice(0, 80)}...`);
+    let initRes = await fetch(`${initUrl}?${params.toString()}`, { method: 'POST' });
+    let initData = await initRes.json();
+
+    if (initData.error) {
+      console.warn(`[Uploader] Instagram container creation with like_and_view_counts_disabled warning:`, JSON.stringify(initData.error));
+      console.log(`[Uploader] Retrying Instagram container creation without like_and_view_counts_disabled...`);
+      params.delete('like_and_view_counts_disabled');
+      initRes = await fetch(`${initUrl}?${params.toString()}`, { method: 'POST' });
+      initData = await initRes.json();
+    }
 
     if (initData.error) {
       console.error(`[Uploader] Instagram container creation error:`, JSON.stringify(initData.error));
@@ -237,6 +249,9 @@ async function uploadToFacebook(videoPath, socialContent) {
   }
 
   console.log('[Uploader] Initiating Facebook Reels upload via Graph API v21.0...');
+  // Note: Facebook Page Reels API (/{page-id}/video_reels) does not expose a per-video "hide likes" API parameter.
+  // Reaction and like count visibility is controlled via Facebook Page settings.
+  // Do not pass unsupported fields into start/finish payloads as they cause Meta API rejection.
   const desc = `${socialContent.title}\n\n${socialContent.description}`.slice(0, 5000);
 
   // 1. Resolve Page access token via GET https://graph.facebook.com/v21.0/${pageId}?fields=access_token&access_token=${pageAccessToken}
