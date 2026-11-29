@@ -102,7 +102,7 @@
     "cron_utc": "12:00 UTC",
     "cron_ist": "05:30 PM IST",
     "cron_schedule": "0 12 * * *",
-    "episode": 20,
+    "episode": 21,
     "camera_seed": 739215,
     "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Complete masonry walls, concrete columns, lintels, and foundation slab on compacted sand base with polished studio river stones. Completed on site: Mini Minimalist Pavilion & Pool Part 4: Complete Minimalist Pavilion & Pool with roof slab, stripped formwork, filled perimeter reflecting pool, and natural landscaping; Mini Minimalist Pavilion & Pool Part 4: Complete Minimalist Pavilion & Pool with roof slab, stripped formwork, filled perimeter reflecting pool, and natural landscaping; Mini Dual-Wing Horizon Villa Part 2: Erected smooth concrete structural columns and ground patio deck slab. Current milestone: Complete Minimalist Pavilion & Pool with roof slab, stripped formwork, filled perimeter reflecting pool, and natural landscaping. Consistent studio backdrop with warm directional lighting.",
     "built_structures": [
@@ -121,9 +121,18 @@
       "Mini Minimalist Pavilion & Pool Part 4: Complete Minimalist Pavilion & Pool with roof slab, stripped formwork, filled perimeter reflecting pool, and natural landscaping",
       "Mini Minimalist Pavilion & Pool Part 4: Complete Minimalist Pavilion & Pool with roof slab, stripped formwork, filled perimeter reflecting pool, and natural landscaping",
       "Mini Dual-Wing Horizon Villa Part 2: Erected smooth concrete structural columns and ground patio deck slab",
-      "Mini Minimalist Pavilion & Pool Part 4: Complete Minimalist Pavilion & Pool with roof slab, stripped formwork, filled perimeter reflecting pool, and natural landscaping"
+      "Mini Minimalist Pavilion & Pool Part 4: Complete Minimalist Pavilion & Pool with roof slab, stripped formwork, filled perimeter reflecting pool, and natural landscaping",
+      "Mini Sunken Atrium Courtyard Part 1: Smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders"
     ],
-    "active_multipart": null,
+    "active_multipart": {
+      "structure_name": "Sunken Atrium Courtyard",
+      "structure_index": 5,
+      "series_label": "Mini Sunken Atrium Courtyard Part 2",
+      "part": 2,
+      "total_parts": 4,
+      "milestone": "Part 2 construction",
+      "prior_state": "Smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders"
+    },
     "completed_series": [
       "Mini Modern Villa (Parts 1-4 Complete)",
       "Mini Minimalist Pavilion & Pool (Parts 1-4 Complete)",
@@ -316,6 +325,16 @@
         "total_parts": 4,
         "subtitle_2word": "PAVILION REVEAL",
         "completed_at": "2026-11-29T08:40:21.830Z"
+      },
+      {
+        "episode": 21,
+        "title": "Mini Sunken Atrium Courtyard Part 1: Sunken Atrium Courtyard - Foundation & Earthworks",
+        "structure_name": "Sunken Atrium Courtyard",
+        "series_label": "Mini Sunken Atrium Courtyard Part 1",
+        "part": 1,
+        "total_parts": 4,
+        "subtitle_2word": "ATRIUM BASIN",
+        "completed_at": "2026-11-29T09:02:22.636Z"
       }
     ]
   },
