@@ -3819,8 +3819,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\smart_city_ep22\\smart_city_ep22.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\smart_city_ep22\\smart_city_ep22_thumb.jpg",
       "created_at": "2026-11-29T09:46:30.148Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-11-30T07:32:34.052Z",
       "plan": {
         "episode": 22,
         "title": "Mini Sunken Atrium Courtyard Part 2: Sunken Atrium Courtyard - Structural Columns & Deck",
@@ -3896,6 +3896,30 @@
             "narration": "Stripping formwork. Sleek concrete pillars revealed."
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "unauthorized_client"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "17900382462611359",
+        "details": {
+          "id": "17900382462611359"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "2199335974336656",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122110721091554115"
+        }
       }
     },
     {
@@ -4499,5 +4523,5 @@
       }
     }
   ],
-  "last_updated": "2026-11-29T17:45:17.198Z"
+  "last_updated": "2026-11-30T07:32:34.052Z"
 }
