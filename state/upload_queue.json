@@ -4143,8 +4143,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\smart_city_ep23\\smart_city_ep23.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\smart_city_ep23\\smart_city_ep23_thumb.jpg",
       "created_at": "2026-11-29T13:31:40.781Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-11-30T13:13:09.611Z",
       "plan": {
         "episode": 23,
         "title": "Mini Sunken Atrium Courtyard Part 1: Sunken Atrium Courtyard - Foundation & Earthworks",
@@ -4220,6 +4220,30 @@
             "narration": "Stripping the formwork. Look at this finish!"
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "unauthorized_client"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "18013935260776503",
+        "details": {
+          "id": "18013935260776503"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "1686148556546684",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122110877229554115"
+        }
       }
     },
     {
@@ -4523,5 +4547,5 @@
       }
     }
   ],
-  "last_updated": "2026-11-30T07:32:34.052Z"
+  "last_updated": "2026-11-30T13:13:09.611Z"
 }
