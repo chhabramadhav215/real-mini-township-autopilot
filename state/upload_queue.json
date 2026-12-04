@@ -3943,8 +3943,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\desert_town_ep13\\desert_town_ep13.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\desert_town_ep13\\desert_town_ep13_thumb.jpg",
       "created_at": "2026-11-29T10:08:38.731Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-12-04T17:58:22.382Z",
       "plan": {
         "episode": 13,
         "title": "Mini Desert Watchtower & Rampart Part 4: Desert Watchtower & Rampart - Roof Slab & Grand Transformation",
@@ -4020,6 +4020,30 @@
             "narration": "Stripping formwork for the grand reveal. Complete!"
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "unauthorized_client"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "18211916839375466",
+        "details": {
+          "id": "18211916839375466"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "1054904810971644",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122113215849554115"
+        }
       }
     },
     {
@@ -4571,5 +4595,5 @@
       }
     }
   ],
-  "last_updated": "2026-11-30T18:02:12.817Z"
+  "last_updated": "2026-12-04T17:58:22.382Z"
 }
