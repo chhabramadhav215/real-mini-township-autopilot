@@ -4415,8 +4415,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\desert_town_ep14\\desert_town_ep14.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\desert_town_ep14\\desert_town_ep14_thumb.jpg",
       "created_at": "2026-11-29T14:15:38.552Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-12-05T17:46:36.474Z",
       "plan": {
         "episode": 14,
         "title": "Mini Adobe Caravanserai & Courtyard Part 2: Adobe Caravanserai & Courtyard - Structural Columns & Deck",
@@ -4492,6 +4492,30 @@
             "narration": "Stripping formwork. Sleek concrete pillars revealed."
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "unauthorized_client"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "18112009999962013",
+        "details": {
+          "id": "18112009999962013"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "1866488111214839",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122113583835554115"
+        }
       }
     },
     {
@@ -4595,5 +4619,5 @@
       }
     }
   ],
-  "last_updated": "2026-12-04T17:58:22.382Z"
+  "last_updated": "2026-12-05T17:46:36.474Z"
 }
