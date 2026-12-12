@@ -4639,8 +4639,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\smart_city_ep25\\smart_city_ep25.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\smart_city_ep25\\smart_city_ep25_thumb.jpg",
       "created_at": "2026-12-12T12:57:56.548Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-12-12T21:57:58.403Z",
       "plan": {
         "episode": 25,
         "title": "Mini Sunken Atrium Courtyard Part 3: Sunken Atrium Courtyard - Walls & Masonry Lintels",
@@ -4716,6 +4716,30 @@
             "narration": "Stripping lintels. The walls are locked solid."
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "invalid_grant"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "18114028019195417",
+        "details": {
+          "id": "18114028019195417"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "1485248187074439",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122116593957554115"
+        }
       }
     },
     {
@@ -4919,5 +4943,5 @@
       }
     }
   ],
-  "last_updated": "2026-12-12T13:34:42.980Z"
+  "last_updated": "2026-12-12T21:57:58.403Z"
 }
