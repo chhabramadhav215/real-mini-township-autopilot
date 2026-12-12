@@ -125,9 +125,9 @@
     "cron_utc": "12:00 UTC",
     "cron_ist": "05:30 PM IST",
     "cron_schedule": "0 12 * * *",
-    "episode": 26,
+    "episode": 25,
     "camera_seed": 739215,
-    "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Cured smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders. Completed on site: Mini Sunken Atrium Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab; Smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders; Mini Sunken Atrium Courtyard Part 1: Smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders. Current milestone: Erected smooth concrete structural columns and ground patio deck slab. Consistent studio backdrop with warm directional lighting.",
+    "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Cured concrete columns, terrace deck, and foundation slab on tiered sand base with dark studio basalt boulders. Completed on site: Smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders; Mini Sunken Atrium Courtyard Part 1: Smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders; Mini Sunken Atrium Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab. Current milestone: Stacked miniature terracotta face bricks perimeter walls with cast concrete window and door lintels. Consistent studio backdrop with warm directional lighting.",
     "built_structures": [
       "Mini Modern Villa: Smooth concrete foundation slab and entrance stairs",
       "Mini Modern Villa: Structural concrete columns and ground terrace deck",
@@ -151,9 +151,18 @@
       "Mini Sunken Atrium Courtyard Part 1: Smooth concrete foundation slab and entrance stairs on tiered sand base with dark studio basalt boulders",
       "Mini Sunken Atrium Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab",
       "Mini Sunken Atrium Courtyard Part 3: Stacked miniature terracotta face bricks perimeter walls with cast concrete window and door lintels",
-      "Mini Sunken Atrium Courtyard Part 4: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping"
+      "Mini Sunken Atrium Courtyard Part 4: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping",
+      "Stacked miniature terracotta face bricks perimeter walls with cast concrete window and door lintels"
     ],
-    "active_multipart": null,
+    "active_multipart": {
+      "structure_name": "Sunken Atrium Courtyard",
+      "structure_index": 5,
+      "series_label": "Mini Sunken Atrium Courtyard Part 3",
+      "part": 3,
+      "total_parts": 4,
+      "milestone": "Walls / Blocks",
+      "prior_state": "Cured concrete columns, terrace deck, and foundation slab on tiered sand base with dark studio basalt boulders."
+    },
     "completed_series": [
       "Mini Modern Villa (Parts 1-4 Complete)",
       "Mini Minimalist Pavilion & Pool (Parts 1-4 Complete)",
@@ -431,6 +440,12 @@
         "total_parts": 4,
         "subtitle_2word": "ATRIUM REVEAL",
         "completed_at": "2026-12-12T13:34:42.987Z"
+      },
+      {
+        "episode": 25,
+        "title": "Mini Sunken Atrium Courtyard Part 3: Sunken Atrium Courtyard - Walls & Masonry Lintels",
+        "subtitle_2word": "TERRACOTTA WALLS",
+        "completed_at": "2026-12-12T21:57:55.898Z"
       }
     ]
   },
