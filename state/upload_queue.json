@@ -4863,8 +4863,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\smart_city_ep26\\smart_city_ep26.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\smart_city_ep26\\smart_city_ep26_thumb.jpg",
       "created_at": "2026-12-12T13:34:42.959Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-12-13T04:15:24.933Z",
       "plan": {
         "episode": 26,
         "title": "Mini Sunken Atrium Courtyard Part 4: Sunken Atrium Courtyard - Roof Slab & Grand Transformation",
@@ -4940,8 +4940,32 @@
             "narration": "Stripping formwork for the grand reveal. Complete!"
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "invalid_grant"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "18141243712644598",
+        "details": {
+          "id": "18141243712644598"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "1876157237027727",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122116658115554115"
+        }
       }
     }
   ],
-  "last_updated": "2026-12-12T21:57:58.403Z"
+  "last_updated": "2026-12-13T04:15:24.933Z"
 }
