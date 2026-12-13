@@ -2546,8 +2546,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\mountain_village_ep9\\mountain_village_ep9.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\mountain_village_ep9\\mountain_village_ep9_thumb.jpg",
       "created_at": "2026-11-22T14:52:49.460Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-12-13T06:50:06.811Z",
       "plan": {
         "episode": 9,
         "title": "Mini Step-Well & Aqueduct Part 1: Step-Well & Aqueduct - Foundation & Earthworks",
@@ -2623,6 +2623,30 @@
             "narration": "Stripping the formwork. Look at this finish!"
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "invalid_grant"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "18090328832552217",
+        "details": {
+          "id": "18090328832552217"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "1108953482160891",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122116711623554115"
+        }
       }
     },
     {
@@ -5267,5 +5291,5 @@
       }
     }
   ],
-  "last_updated": "2026-12-13T06:40:19.769Z"
+  "last_updated": "2026-12-13T06:50:06.811Z"
 }
