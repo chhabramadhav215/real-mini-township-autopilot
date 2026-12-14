@@ -140,9 +140,9 @@
     "cron_utc": "12:00 UTC",
     "cron_ist": "05:30 PM IST",
     "cron_schedule": "0 12 * * *",
-    "episode": 27,
+    "episode": 28,
     "camera_seed": 739215,
-    "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Complete masonry walls, concrete columns, lintels, and foundation slab on tiered sand base with dark studio basalt boulders. Completed on site: Mini Sunken Atrium Courtyard Part 4: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping; Stacked miniature terracotta face bricks perimeter walls with cast concrete window and door lintels; Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping. Current milestone: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping. Consistent studio backdrop with warm directional lighting.",
+    "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Complete masonry walls, concrete columns, lintels, and foundation slab on coarse sand and gravel base with raw studio granite. Completed on site: Stacked miniature terracotta face bricks perimeter walls with cast concrete window and door lintels; Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping; Mini Sunken Atrium Courtyard Part 4: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping. Current milestone: Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping. Consistent studio backdrop with warm directional lighting.",
     "built_structures": [
       "Mini Modern Villa: Smooth concrete foundation slab and entrance stairs",
       "Mini Modern Villa: Structural concrete columns and ground terrace deck",
@@ -170,16 +170,17 @@
       "Stacked miniature terracotta face bricks perimeter walls with cast concrete window and door lintels",
       "Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping",
       "Mini Sunken Atrium Courtyard Part 4: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping",
-      "Mini Monolithic Concrete Residence Part 4: Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping"
+      "Mini Monolithic Concrete Residence Part 4: Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping",
+      "Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping"
     ],
     "active_multipart": {
-      "structure_name": "Sunken Atrium Courtyard",
-      "structure_index": 5,
-      "series_label": "Mini Sunken Atrium Courtyard Part 4",
+      "structure_name": "Monolithic Concrete Residence",
+      "structure_index": 6,
+      "series_label": "Mini Monolithic Concrete Residence Part 4",
       "part": 4,
       "total_parts": 4,
       "milestone": "Upper / Roof / Reveal",
-      "prior_state": "Complete masonry walls, concrete columns, lintels, and foundation slab on tiered sand base with dark studio basalt boulders."
+      "prior_state": "Complete masonry walls, concrete columns, lintels, and foundation slab on coarse sand and gravel base with raw studio granite."
     },
     "completed_series": [
       "Mini Modern Villa (Parts 1-4 Complete)",
@@ -498,6 +499,12 @@
         "title": "Mini Sunken Atrium Courtyard Part 4: Sunken Atrium Courtyard - Roof Slab & Grand Transformation",
         "subtitle_2word": "ATRIUM REVEAL",
         "completed_at": "2026-12-13T21:15:39.718Z"
+      },
+      {
+        "episode": 28,
+        "title": "Mini Monolithic Concrete Residence Part 4: Monolithic Concrete Residence - Roof Slab & Grand Transformation",
+        "subtitle_2word": "MONOLITH REVEAL",
+        "completed_at": "2026-12-14T03:40:52.236Z"
       }
     ]
   },
