@@ -146,7 +146,7 @@
     "cron_utc": "12:00 UTC",
     "cron_ist": "05:30 PM IST",
     "cron_schedule": "0 12 * * *",
-    "episode": 29,
+    "episode": 30,
     "camera_seed": 739215,
     "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Complete masonry walls, concrete columns, lintels, and foundation slab on coarse sand and gravel base with raw studio granite. Completed on site: Stacked miniature terracotta face bricks perimeter walls with cast concrete window and door lintels; Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping; Mini Sunken Atrium Courtyard Part 4: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping. Current milestone: Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping. Consistent studio backdrop with warm directional lighting.",
     "built_structures": [
@@ -178,9 +178,18 @@
       "Mini Sunken Atrium Courtyard Part 4: Complete Sunken Atrium Courtyard with roof slab, stripped formwork, filled central bubbling fountain pool, and natural landscaping",
       "Mini Monolithic Concrete Residence Part 4: Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping",
       "Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping",
-      "Mini Monolithic Concrete Residence Part 4: Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping"
+      "Mini Monolithic Concrete Residence Part 4: Complete Monolithic Concrete Residence with roof slab, stripped formwork, filled interior courtyard reflecting pond, and natural landscaping",
+      "Mini Waterfront Infinity Villa Part 2: Erected smooth concrete structural columns and ground patio deck slab"
     ],
-    "active_multipart": null,
+    "active_multipart": {
+      "structure_name": "Waterfront Infinity Villa",
+      "structure_index": 7,
+      "series_label": "Mini Waterfront Infinity Villa Part 3",
+      "part": 3,
+      "total_parts": 4,
+      "milestone": "Part 3 construction",
+      "prior_state": "Erected smooth concrete structural columns and ground patio deck slab"
+    },
     "completed_series": [
       "Mini Modern Villa (Parts 1-4 Complete)",
       "Mini Minimalist Pavilion & Pool (Parts 1-4 Complete)",
@@ -515,6 +524,16 @@
         "total_parts": 4,
         "subtitle_2word": "MONOLITH REVEAL",
         "completed_at": "2026-12-14T08:17:45.349Z"
+      },
+      {
+        "episode": 30,
+        "title": "Mini Waterfront Infinity Villa Part 2: Waterfront Infinity Villa - Structural Columns & Deck",
+        "structure_name": "Waterfront Infinity Villa",
+        "series_label": "Mini Waterfront Infinity Villa Part 2",
+        "part": 2,
+        "total_parts": 4,
+        "subtitle_2word": "CANTILEVER PIERS",
+        "completed_at": "2026-12-14T08:18:51.815Z"
       }
     ]
   },
