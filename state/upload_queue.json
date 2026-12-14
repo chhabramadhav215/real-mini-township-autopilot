@@ -5235,8 +5235,8 @@
       "local_video_path": "C:\\real-mini-township\\queue_out\\smart_city_ep28\\smart_city_ep28.mp4",
       "local_thumb_path": "C:\\real-mini-township\\queue_out\\smart_city_ep28\\smart_city_ep28_thumb.jpg",
       "created_at": "2026-12-13T06:40:19.726Z",
-      "uploaded": false,
-      "uploaded_at": null,
+      "uploaded": true,
+      "uploaded_at": "2026-12-14T03:40:54.948Z",
       "plan": {
         "episode": 28,
         "title": "Mini Monolithic Concrete Residence Part 4: Monolithic Concrete Residence - Roof Slab & Grand Transformation",
@@ -5312,8 +5312,32 @@
             "narration": "Stripping formwork for the grand reveal. Complete!"
           }
         ]
+      },
+      "published_via": "github_actions_scheduled_queue",
+      "youtube_upload": {
+        "platform": "youtube",
+        "status": "failed",
+        "error": "invalid_grant"
+      },
+      "instagram_upload": {
+        "platform": "instagram",
+        "status": "success",
+        "id": "18117178325137936",
+        "details": {
+          "id": "18117178325137936"
+        }
+      },
+      "facebook_upload": {
+        "platform": "facebook",
+        "status": "success",
+        "videoId": "1957960011853247",
+        "details": {
+          "success": true,
+          "message": "Video is Processing. To check the status of the video, please follow the instructions listed at https://developers.facebook.com/docs/video-api/guides/reels-publishing#get-the-upload-status.",
+          "post_id": "122117069079554115"
+        }
       }
     }
   ],
-  "last_updated": "2026-12-13T21:15:42.556Z"
+  "last_updated": "2026-12-14T03:40:54.948Z"
 }
