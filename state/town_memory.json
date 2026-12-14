@@ -7,7 +7,7 @@
     "cron_utc": "06:00 UTC",
     "cron_ist": "11:30 AM IST",
     "cron_schedule": "0 6 * * *",
-    "episode": 10,
+    "episode": 13,
     "camera_seed": 482910,
     "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Complete masonry walls, concrete columns, lintels, and foundation slab on sloped mountain sand and loam base with studio granite boulders. Completed on site: Mini Alpine Timber Chalet Part 4: Complete Alpine Timber Chalet with roof slab, stripped formwork, filled cascading hillside spring, and natural landscaping; Mini Step-Well & Aqueduct Part 1: Smooth concrete foundation slab and entrance stairs on deep ravine sand base surrounded by stratified studio rocks; Complete Alpine Timber Chalet with roof slab, stripped formwork, filled cascading hillside spring, and natural landscaping. Current milestone: Complete Alpine Timber Chalet with roof slab, stripped formwork, filled cascading hillside spring, and natural landscaping. Consistent studio backdrop with warm directional lighting.",
     "built_structures": [
@@ -20,17 +20,10 @@
       "Mini Alpine Timber Chalet Part 4: Complete Alpine Timber Chalet with roof slab, stripped formwork, filled cascading hillside spring, and natural landscaping",
       "Mini Step-Well & Aqueduct Part 3: Stacked miniature coursed ashlar stones perimeter walls with cast concrete window and door lintels",
       "Mini Step-Well & Aqueduct Part 4: Complete Step-Well & Aqueduct with roof slab, stripped formwork, filled clear mountain well water, and natural landscaping",
-      "Smooth concrete foundation slab and entrance stairs on deep ravine sand base surrounded by stratified studio rocks"
+      "Smooth concrete foundation slab and entrance stairs on deep ravine sand base surrounded by stratified studio rocks",
+      "Mini Alpine Timber Chalet Part 4: Complete Alpine Timber Chalet with roof slab, stripped formwork, filled cascading hillside spring, and natural landscaping"
     ],
-    "active_multipart": {
-      "structure_name": "Alpine Timber Chalet",
-      "structure_index": 1,
-      "series_label": "Mini Alpine Timber Chalet Part 4",
-      "part": 4,
-      "total_parts": 4,
-      "milestone": "Upper / Roof / Reveal",
-      "prior_state": "Complete masonry walls, concrete columns, lintels, and foundation slab on sloped mountain sand and loam base with studio granite boulders."
-    },
+    "active_multipart": null,
     "last_frame_path": "state/last_frame_mountain_village.jpg",
     "history": [
       {
@@ -130,12 +123,23 @@
         "title": "Mini Alpine Timber Chalet Part 4: Alpine Timber Chalet - Roof Slab & Grand Transformation",
         "subtitle_2word": "CHALET REVEAL",
         "completed_at": "2026-12-14T07:00:57.971Z"
+      },
+      {
+        "episode": 13,
+        "title": "Mini Alpine Timber Chalet Part 4: Alpine Timber Chalet - Roof Slab & Grand Transformation",
+        "structure_name": "Alpine Timber Chalet",
+        "series_label": "Mini Alpine Timber Chalet Part 4",
+        "part": 4,
+        "total_parts": 4,
+        "subtitle_2word": "CHALET REVEAL",
+        "completed_at": "2026-12-14T08:19:58.628Z"
       }
     ],
     "completed_series": [
       "Mini Alpine Timber Chalet (Parts 1-4 Complete)",
       "Mini Alpine Timber Chalet (Parts 1-4 Complete)",
-      "Mini Step-Well & Aqueduct (Parts 1-4 Complete)"
+      "Mini Step-Well & Aqueduct (Parts 1-4 Complete)",
+      "Mini Alpine Timber Chalet (Parts 1-4 Complete)"
     ]
   },
   "smart_city": {
