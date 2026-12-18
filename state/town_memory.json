@@ -561,9 +561,9 @@
     "cron_utc": "17:00 UTC",
     "cron_ist": "10:30 PM IST",
     "cron_schedule": "0 17 * * *",
-    "episode": 15,
+    "episode": 16,
     "camera_seed": 618492,
-    "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Cured smooth concrete foundation slab and entrance stairs on wide expanse of golden desert sand with studio flat rocks. Completed on site: Mini Desert Watchtower & Rampart Part 4: Complete Desert Watchtower & Rampart with roof slab, stripped formwork, filled shaded tower cistern basin, and natural landscaping; Mini Adobe Caravanserai & Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab; Erected smooth concrete structural columns and ground patio deck slab. Current milestone: Erected smooth concrete structural columns and ground patio deck slab. Consistent studio backdrop with warm directional lighting.",
+    "diorama_anchor_prompt": "Hands-on miniature construction worksite on sand and soil base with studio rocks. Prior state: Cured concrete columns, terrace deck, and foundation slab on wide expanse of golden desert sand with studio flat rocks. Completed on site: Mini Adobe Caravanserai & Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab; Erected smooth concrete structural columns and ground patio deck slab; Mini Adobe Caravanserai & Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab. Current milestone: Stacked miniature adobe mud bricks perimeter walls with cast concrete window and door lintels. Consistent studio backdrop with warm directional lighting.",
     "built_structures": [
       "Mini Desert Oasis Villa Part 4: Complete Desert Oasis Villa with roof slab, stripped formwork, filled turquoise oasis pool, and natural landscaping",
       "Mini Desert Watchtower & Rampart Part 1: Smooth concrete foundation slab and entrance stairs on dense orange desert sand base with sandstone studio boulders",
@@ -579,16 +579,17 @@
       "Mini Adobe Caravanserai & Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab",
       "Erected smooth concrete structural columns and ground patio deck slab",
       "Mini Adobe Caravanserai & Courtyard Part 2: Erected smooth concrete structural columns and ground patio deck slab",
-      "Mini Adobe Caravanserai & Courtyard Part 3: Stacked miniature adobe mud bricks perimeter walls with cast concrete window and door lintels"
+      "Mini Adobe Caravanserai & Courtyard Part 3: Stacked miniature adobe mud bricks perimeter walls with cast concrete window and door lintels",
+      "Stacked miniature adobe mud bricks perimeter walls with cast concrete window and door lintels"
     ],
     "active_multipart": {
       "structure_name": "Adobe Caravanserai & Courtyard",
       "structure_index": 3,
-      "series_label": "Mini Adobe Caravanserai & Courtyard Part 2",
-      "part": 2,
+      "series_label": "Mini Adobe Caravanserai & Courtyard Part 3",
+      "part": 3,
       "total_parts": 4,
-      "milestone": "Deck / Columns",
-      "prior_state": "Cured smooth concrete foundation slab and entrance stairs on wide expanse of golden desert sand with studio flat rocks."
+      "milestone": "Walls / Blocks",
+      "prior_state": "Cured concrete columns, terrace deck, and foundation slab on wide expanse of golden desert sand with studio flat rocks."
     },
     "last_frame_path": "state/last_frame_desert_town.jpg",
     "history": [
@@ -765,6 +766,12 @@
         "title": "Mini Adobe Caravanserai & Courtyard Part 2: Adobe Caravanserai & Courtyard - Structural Columns & Deck",
         "subtitle_2word": "COURTYARD ARCADE",
         "completed_at": "2026-12-17T17:52:35.534Z"
+      },
+      {
+        "episode": 16,
+        "title": "Mini Adobe Caravanserai & Courtyard Part 3: Adobe Caravanserai & Courtyard - Walls & Masonry Lintels",
+        "subtitle_2word": "ADOBE WALLS",
+        "completed_at": "2026-12-18T17:37:52.427Z"
       }
     ],
     "completed_series": [
